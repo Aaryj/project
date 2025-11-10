@@ -1,0 +1,107 @@
+from collections import deque
+
+class CallCenterQueue:
+    def __init__(self):
+        self.queue = deque()
+
+    def addCall(self, customerID, callTime):
+        """Add a call to the queue with customer ID and call time."""
+        self.queue.append({"CustomerID": customerID, "CallTime": callTime})
+        print(f"Call added → CustomerID: {customerID}, CallTime: {callTime} minutes")
+
+    def answerCall(self):
+        """Answer and remove the first call from the queue."""
+        if self.isQueueEmpty():
+            print("No calls to answer — the queue is empty.")
+        else:
+            answered_call = self.queue.popleft()
+            print(f"Answered call → CustomerID: {answered_call['CustomerID']}, CallTime: {answered_call['CallTime']} minutes")
+
+    def viewQueue(self):
+        """View all calls currently in the queue without removing them."""
+        if self.isQueueEmpty():
+            print("Queue is empty.")
+        else:
+            print("\nCurrent Call Queue:")
+            for i, call in enumerate(self.queue, start=1):
+                print(f"{i}. CustomerID: {call['CustomerID']} | CallTime: {call['CallTime']} minutes")
+
+    def isQueueEmpty(self):
+        """Check if the queue is empty."""
+        return len(self.queue) == 0
+
+
+# Example usage:
+if __name__ == "__main__":
+    center = CallCenterQueue()
+
+    center.addCall("C101", 5)
+    center.addCall("C102", 8)
+    center.addCall("C103", 12)
+
+    center.viewQueue()
+
+    center.answerCall()
+    center.viewQueue()
+
+    center.answerCall()
+    center.answerCall()
+    center.answerCall()  # Trying to answer when empty
+
+  
+  
+  
+  
+  Algorithm: Call Center Queue Simulation
+
+Step 1: Start
+
+Step 2: Initialize an empty queue Q to store incoming calls
+
+Step 3: Define the following operations:
+
+(a) addCall(customerID, callTime)
+
+Create a record call = {CustomerID: customerID, CallTime: callTime}
+
+Insert call at the rear of the queue Q
+
+Display message: "Call added successfully."
+
+(b) answerCall()
+
+If the queue Q is empty, display "No calls to answer — the queue is empty."
+
+Else
+
+Remove the front element from Q
+
+Display the details of the answered call (CustomerID and CallTime)
+
+(c) viewQueue()
+
+If the queue Q is empty, display "Queue is empty."
+
+Else
+
+Traverse the queue from front to rear
+
+Display all calls in order of arrival (CustomerID and CallTime)
+
+(d) isQueueEmpty()
+
+If Q has no elements, return True
+
+Else, return False
+
+Step 4: Perform user operations as required —
+
+Add new calls
+
+Answer calls
+
+View current queue
+
+Check if the queue is empty
+
+Step 5: Stop
